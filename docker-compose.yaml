@@ -1,0 +1,39 @@
+services:
+  # Servicio de Aplicación (PHP + Apache)
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: app
+    ports:
+      - "${APP_PORT}:80" # La app estará accesible en localhost:8080
+    volumes:
+      - ./www:/var/www # Volumen compartido con el host
+    depends_on:
+      - db
+    networks:
+      - app-net
+
+  # Servicio de Base de Datos (MySQL 5.7)
+  db:
+    image: mysql:5.7
+    container_name: mysql
+    # Nota: Si usas una Mac con chip M1/M2, descomenta la siguiente línea:
+    # platform: linux/amd64 
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOTPASSWORD}
+      MYSQL_DATABASE: ${FLIGHT_DB}
+      MYSQL_USER: ${FLIGHT_USER}
+      MYSQL_PASSWORD: ${FLIGHT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql # Persistencia de datos
+    networks:
+      - app-net
+
+volumes:
+  db_data:
+
+
+networks:
+  app-net:
+    driver: bridge

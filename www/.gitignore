@@ -1,0 +1,9 @@
+vendor/
+.vscode/
+app/config/config.php
+composer.lock
+.vagrant/
+.runway-creds.json
+./app/logs/
+.env
+.env.local

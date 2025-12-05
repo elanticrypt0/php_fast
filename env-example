@@ -1,0 +1,7 @@
+APP_PORT=8080
+
+# MySQL config
+ROOTPASSWORD = "super_secret_pass!"
+FLIGHT_DB = "homestead_db"
+FLIGHT_USER ="homestead"
+FLIGHT_PASSWORD = "abc1234"
